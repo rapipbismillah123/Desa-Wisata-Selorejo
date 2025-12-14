@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Desa Selorejo • Kecamatan Dau • Kabupaten Malang</title>
+  <meta name="description" content="Contoh website profil dan layanan digital Desa Selorejo: potensi jeruk, UMKM, berita, agenda, dan layanan." />
+  <style>
+    :root{
+      --bg:#0b0f0d;
+      --card:#101815;
+      --card2:#0f1412;
+      --text:#e9f2ed;
+      --muted:#b7c6be;
+      --line:#1c2a24;
+      --accent:#2fdc8f;
+      --accent2:#ffd37a;
+      --shadow:0 14px 32px rgba(0,0,0,.38);
+      --radius:16px;
+      --radius2:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 15% 0%, rgba(47,220,143,.12), transparent 55%),
+                  radial-gradient(900px 500px at 85% 10%, rgba(255,211,122,.10), transparent 55%),
+                  linear-gradient(180deg, #070a08, var(--bg));
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:24px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,13,.68);
+      border-bottom:1px solid rgba(28,42,36,.8);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 24px;
+      max-width:1100px; margin:0 auto;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:260px}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: conic-gradient(from 220deg, var(--accent), rgba(47,220,143,.18), rgba(255,211,122,.35), rgba(47,220,143,.75));
+      box-shadow: 0 0 0 1px rgba(47,220,143,.25) inset;
+    }
+    .brand b{display:block; letter-spacing:.2px}
+    .brand small{display:block; color:var(--muted)}
+
+    .menu{display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .menu a{
+      font-size:14px; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+      border:1px solid transparent;
+    }
+    .menu a:hover{color:var(--text); border-color:rgba(47,220,143,.25); background:rgba(47,220,143,.06)}
+
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      border:1px solid rgba(47,220,143,.35);
+      background: rgba(47,220,143,.10);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:14px;
+      cursor:pointer;
+    }
+    .btn:hover{background: rgba(47,220,143,.16)}
+    .btn.gold{
+      border-color: rgba(255,211,122,.40);
+      background: rgba(255,211,122,.10);
+    }
+    .btn.gold:hover{background: rgba(255,211,122,.16)}
+
+    /* Hero */
+    .hero{padding:34px 0 10px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:18px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(16,24,21,.95), rgba(15,20,18,.92));
+      border:1px solid rgba(28,42,36,.9);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{padding:26px}
+    .kicker{color:var(--muted); font-size:13px; letter-spacing:.6px; text-transform:uppercase}
+    h1{margin:10px 0 8px; font-size:36px; line-height:1.15}
+    .lead{color:var(--muted); font-size:16px; margin:0 0 18px}
+    .quick{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(28,42,36,.9);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-size:13px;
+    }
+    .pill:hover{border-color:rgba(47,220,143,.25)}
+
+    .hero-side{padding:18px}
+    .stats{display:grid; gap:10px}
+    .stat{
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(28,42,36,.85);
+      background: rgba(255,255,255,.02);
+    }
+    .stat b{font-size:18px}
+    .stat small{display:block; color:var(--muted)}
+
+    /* Sections */
+    section{padding:22px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin-bottom:14px;
+    }
+    .section-title h2{margin:0; font-size:20px}
+    .section-title p{margin:0; color:var(--muted); font-size:13px}
+
+    .grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
+    .grid-2{display:grid; grid-template-columns:repeat(2, 1fr); gap:14px}
+
+    .box{padding:16px; border-radius:var(--radius); border:1px solid rgba(28,42,36,.9); background: rgba(255,255,255,.02)}
+    .box h3{margin:0 0 6px; font-size:16px}
+    .box p{margin:0; color:var(--muted); font-size:14px}
+
+    .tag{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(28,42,36,.9); background: rgba(47,220,143,.06); color:var(--text); font-size:12px}
+
+    /* UMKM */
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+    .input{
+      width: min(520px, 100%);
+      display:flex; gap:10px; align-items:center;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(28,42,36,.95);
+      background: rgba(255,255,255,.02);
+    }
+    .input input{
+      width:100%; border:0; outline:0; background:transparent; color:var(--text); font-size:14px;
+    }
+    select{
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(28,42,36,.95);
+      background: rgba(255,255,255,.02);
+      color:var(--text);
+      font-size:14px;
+      outline:none;
+    }
+
+    .umkm-card{padding:16px; border-radius:var(--radius); border:1px solid rgba(28,42,36,.9); background: rgba(255,255,255,.02)}
+    .umkm-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+    .umkm-card h3{margin:0 0 6px; font-size:16px}
+    .umkm-card p{margin:0 0 10px; color:var(--muted); font-size:14px}
+    .meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .meta span{font-size:12px; color:var(--muted); border:1px solid rgba(28,42,36,.85); padding:6px 8px; border-radius:999px; background:rgba(0,0,0,.10)}
+
+    /* News + agenda */
+    .list{display:grid; gap:10px}
+    .item{
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(28,42,36,.9);
+      background: rgba(255,255,255,.02);
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+    }
+    .item b{display:block; margin-bottom:6px}
+    .item small{color:var(--muted)}
+
+    /* Footer */
+    footer{
+      padding:26px 0 40px;
+      border-top:1px solid rgba(28,42,36,.85);
+      color:var(--muted);
+    }
+    .footgrid{display:grid; grid-template-columns: 1.1fr .9fr; gap:14px}
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0; display:none; place-items:center; padding:18px; z-index:40;
+      background: rgba(0,0,0,.58);
+    }
+    .modal.open{display:grid}
+    .modal .panel{
+      width:min(860px, 100%);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(16,24,21,.98), rgba(11,15,13,.98));
+      border:1px solid rgba(28,42,36,.95);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel-head{display:flex; justify-content:space-between; gap:10px; align-items:center; padding:16px 18px; border-bottom:1px solid rgba(28,42,36,.85)}
+    .panel-head b{font-size:15px}
+    .panel-body{padding:18px}
+    .panel-body p{color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .footgrid{grid-template-columns:1fr}
+      h1{font-size:30px}
+      .brand{min-width:auto}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Kembali ke beranda">
+        <span class="logo" aria-hidden="true"></span>
+        <span>
+          <b>Desa Selorejo</b>
+          <small>Kecamatan Dau • Kabupaten Malang</small>
+        </span>
+      </a>
+
+      <div class="menu" role="navigation">
+        <a href="#profil">Profil</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#potensi">Potensi</a>
+        <a href="#umkm">UMKM</a>
+        <a href="#berita">Berita</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#transparansi">Transparansi</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+
+      <div class="cta">
+        <button class="btn" id="btnAduan" type="button">Aduan Warga</button>
+        <a class="btn gold" href="#layanan">Ajukan Surat</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="beranda">
+    <section class="hero" aria-label="Pembuka">
+      <div class="hero-grid">
+        <div class="card hero-main">
+          <div class="kicker">Website contoh (kenang-kenangan) • HMP KPI</div>
+          <h1>Selorejo: desa yang menanam jeruk, dan menanam harapan di layar.</h1>
+          <p class="lead">Satu halaman yang merangkum layanan, potensi, UMKM, dan cerita warga. Sederhana, tapi siap tumbuh jadi pusat informasi desa yang rapi dan inklusif.</p>
+          <div class="quick" aria-label="Tautan cepat">
+            <a class="pill" href="#layanan">📄 Layanan Surat</a>
+            <a class="pill" href="#potensi">🍊 Potensi Jeruk</a>
+            <a class="pill" href="#umkm">🧺 Direktori UMKM</a>
+            <a class="pill" href="#agenda">🗓️ Agenda</a>
+            <a class="pill" href="#kontak">☎️ Kontak Balai Desa</a>
+          </div>
+        </div>
+
+        <aside class="card hero-side" aria-label="Ringkasan desa">
+          <div class="stats">
+            <div class="stat">
+              <b>Komoditas utama</b>
+              <small>Jeruk • kebun rakyat • musiman</small>
+            </div>
+            <div class="stat">
+              <b>Layanan digital</b>
+              <small>Form surat • aduan • unduhan</small>
+            </div>
+            <div class="stat">
+              <b>Kolaborasi</b>
+              <small>Kampus • komunitas • UMKM</small>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Profil -->
+    <section id="profil" aria-label="Profil desa">
+      <div class="section-title">
+        <div>
+          <h2>Profil Desa</h2>
+          <p>Identitas singkat—biar orang paham sebelum datang.</p>
+        </div>
+        <span class="tag">📍 Dau, Malang</span>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Tentang Selorejo</h3>
+          <p>Desa Selorejo berada di Kecamatan Dau, Kabupaten Malang. Warganya bertumbuh bersama lahan yang subur—jeruk menjadi nadi ekonomi, sementara gotong royong menjaga desa tetap hangat.
+          Website ini dibuat sebagai pintu informasi: untuk warga yang ingin layanan lebih mudah, dan untuk tamu yang ingin mengenal Selorejo lebih dekat.</p>
+        </div>
+        <div class="box">
+          <h3>Visi & Misi (contoh)</h3>
+          <p><b>Visi:</b> “Terwujudnya Selorejo yang mandiri, berdaya saing, dan inklusif melalui penguatan ekonomi lokal serta layanan publik berbasis digital.”</p>
+          <p style="margin-top:8px">
+            <b>Misi:</b>
+            <br>• Mempercepat layanan administrasi yang transparan
+            <br>• Menguatkan UMKM dan rantai nilai pertanian
+            <br>• Mendorong literasi digital pemuda & warga
+            <br>• Menjaga lingkungan dan ketahanan desa
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px">
+        <div class="box">
+          <h3>Wilayah & Dusun</h3>
+          <p>Isi dengan daftar dusun/RT/RW + peta batas desa. (Template siap, tinggal data asli.)</p>
+        </div>
+        <div class="box">
+          <h3>Struktur Pemerintahan</h3>
+          <p>Nama kepala desa, sekretaris, kasi/kasi, BPD, PKK, Karang Taruna, Linmas.</p>
+        </div>
+        <div class="box">
+          <h3>Fasilitas Umum</h3>
+          <p>Balai desa, masjid, sekolah, posyandu, lapangan, akses puskesmas terdekat.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="layanan" aria-label="Layanan digital desa">
+      <div class="section-title">
+        <div>
+          <h2>Layanan Digital</h2>
+          <p>Ringkas. Jelas. Tidak membuat warga berputar-putar.</p>
+        </div>
+        <button class="btn" type="button" id="btnUnduh">📥 Unduh Formulir</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <h3>Ajukan Surat</h3>
+          <p>Domisili • Pengantar • SKTM • dan lain-lain. Isi form, unggah berkas, tunggu konfirmasi.</p>
+          <p style="margin-top:10px"><a class="btn gold" href="#" onclick="openModal('surat')">Buka Form</a></p>
+        </div>
+        <div class="box">
+          <h3>Aduan & Aspirasi</h3>
+          <p>Laporkan masalah lingkungan, jalan, layanan, atau saran program. Bukti foto dianjurkan.</p>
+          <p style="margin-top:10px"><button class="btn" type="button" onclick="openModal('aduan')">Kirim Aduan</button></p>
+        </div>
+        <div class="box">
+          <h3>Info Bantuan</h3>
+          <p>Pengumuman bantuan dan syarat administrasi yang bisa diunduh, lengkap dengan jadwal.</p>
+          <p style="margin-top:10px"><button class="btn" type="button" onclick="openModal('bantuan')">Lihat Info</button></p>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:14px">
+        <h3>SOP Layanan (contoh)</h3>
+        <p>
+          1) Isi form online / datang ke balai desa
+          <br>2) Verifikasi berkas (maks. 1×24 jam pada jam kerja)
+          <br>3) Ambil surat / surat digital dikirim via WhatsApp
+        </p>
+      </div>
+    </section>
+
+    <!-- Potensi -->
+    <section id="potensi" aria-label="Potensi desa">
+      <div class="section-title">
+        <div>
+          <h2>Potensi Desa</h2>
+          <p>Yang tumbuh di tanah, bisa tumbuh juga di pasar.</p>
+        </div>
+        <span class="tag">🍊 Jeruk sebagai identitas</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <h3>Pertanian Jeruk</h3>
+          <p>Musim panen, varietas, lokasi kebun, pola kemitraan, dan peluang “petik jeruk” (musiman).</p>
+        </div>
+        <div class="box">
+          <h3>Alpukat (potensi tambahan)</h3>
+          <p>Minoritas tapi bernilai. Cocok untuk diversifikasi ekonomi dan olahan pangan.</p>
+        </div>
+        <div class="box">
+          <h3>Produk Olahan</h3>
+          <p>Sari jeruk, manisan, selai, keripik, dan produk UMKM lain (sesuaikan data).</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="box">
+          <h3>Wisata & Pengalaman (opsional)</h3>
+          <p>Jika desa ingin mengarah ke wisata edukasi: paket kunjungan kebun, pelatihan olahan, tur UMKM.</p>
+        </div>
+        <div class="box">
+          <h3>Kolaborasi</h3>
+          <p>Ruang kerja sama untuk kampus/komunitas/CSR: pelatihan digital, branding, pemasaran, pendampingan UMKM.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UMKM -->
+    <section id="umkm" aria-label="Direktori UMKM">
+      <div class="section-title">
+        <div>
+          <h2>Direktori UMKM</h2>
+          <p>Cari usaha warga. Beli dari yang dekat, biar ekonomi tidak pergi jauh-jauh.</p>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:12px">
+        <div class="input" role="search">
+          <span aria-hidden="true">🔎</span>
+          <input id="q" placeholder="Cari: jeruk, katering, keripik, bengkel…" aria-label="Cari UMKM" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <select id="cat" aria-label="Filter kategori">
+            <option value="">Semua kategori</option>
+            <option>Hasil Tani</option>
+            <option>Olahan</option>
+            <option>Kuliner</option>
+            <option>Jasa</option>
+          </select>
+          <select id="ship" aria-label="Filter pengiriman">
+            <option value="">Semua</option>
+            <option value="ya">Bisa kirim luar kota</option>
+            <option value="tidak">Hanya lokal</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="umkmList" class="grid-3"></div>
+      <p id="umkmEmpty" style="display:none; color:var(--muted); margin:12px 0 0">Tidak ada UMKM yang cocok dengan pencarianmu.</p>
+    </section>
+
+    <!-- Berita -->
+    <section id="berita" aria-label="Berita dan pengumuman">
+      <div class="section-title">
+        <div>
+          <h2>Berita & Pengumuman</h2>
+          <p>Catatan kecil yang membuat desa tidak terasa diam.</p>
+        </div>
+        <button class="btn" type="button" onclick="openModal('tulis')">✍️ Tambah Berita</button>
+      </div>
+
+      <div class="list" id="newsList"></div>
+    </section>
+
+    <!-- Agenda -->
+    <section id="agenda" aria-label="Agenda kegiatan">
+      <div class="section-title">
+        <div>
+          <h2>Agenda Kegiatan</h2>
+          <p>Yang terjadwal, lebih mudah dijaga.</p>
+        </div>
+        <button class="btn" type="button" onclick="openModal('daftar')">🗓️ Daftar Kegiatan</button>
+      </div>
+
+      <div class="list" id="agendaList"></div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" aria-label="Galeri">
+      <div class="section-title">
+        <div>
+          <h2>Galeri</h2>
+          <p>Foto kegiatan, potensi, dan wajah-wajah yang menjaga desa tetap bernapas.</p>
+        </div>
+        <span class="tag">📷 Dokumentasi</span>
+      </div>
+      <div class="grid-3">
+        <div class="box"><h3>Kegiatan Warga</h3><p>Tambahkan album foto kerja bakti, posyandu, pengajian, pelatihan.</p></div>
+        <div class="box"><h3>Pertanian & Panen</h3><p>Foto kebun, panen jeruk, proses sortasi, pengemasan.</p></div>
+        <div class="box"><h3>UMKM</h3><p>Foto produk, dapur produksi, etalase, testimoni pelanggan.</p></div>
+      </div>
+    </section>
+
+    <!-- Transparansi -->
+    <section id="transparansi" aria-label="Transparansi dan data">
+      <div class="section-title">
+        <div>
+          <h2>Transparansi & Data</h2>
+          <p>Kepercayaan lahir dari angka yang bisa dilihat.</p>
+        </div>
+        <span class="tag">📊 Ringkas APBDes</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <h3>APBDes (contoh)</h3>
+          <p>Pendapatan: Rp 1,8 M • Belanja: Rp 1,7 M • Prioritas: infrastruktur, kesehatan, UMKM, digital.</p>
+        </div>
+        <div class="box">
+          <h3>Proyek Berjalan</h3>
+          <p>Nama proyek • lokasi • nilai • progres • foto sebelum-sesudah.</p>
+        </div>
+        <div class="box">
+          <h3>Data Desa</h3>
+          <p>Demografi, pendidikan, pekerjaan (tanpa menampilkan data sensitif warga).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi + Kontak -->
+    <section id="kontak" aria-label="Kontak">
+      <div class="section-title">
+        <div>
+          <h2>Kontak & Lokasi</h2>
+          <p>Kalau perlu bantuan, biar jalannya jelas.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Balai Desa Selorejo</h3>
+          <p>
+            Alamat: (isi alamat lengkap)
+            <br>WhatsApp: 08xx-xxxx-xxxx
+            <br>Email: desaselorejo@email.com
+            <br>Jam layanan: Senin–Jumat 08.00–15.00
+          </p>
+          <p style="margin-top:10px">
+            <a class="btn" href="#" onclick="openModal('kolab')">🤝 Ajukan Kolaborasi</a>
+          </p>
+        </div>
+        <div class="box">
+          <h3>Peta</h3>
+          <p style="margin:0 0 10px">Ganti iframe ini dengan titik lokasi balai desa (Google Maps Embed).</p>
+          <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(28,42,36,.85)">
+            <iframe
+              title="Peta Desa Selorejo"
+              width="100%"
+              height="220"
+              style="border:0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Selorejo%20Dau%20Malang&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footgrid">
+        <div class="box" style="background:transparent">
+          <h3 style="margin:0 0 8px">Catatan</h3>
+          <p style="margin:0">Ini contoh website single-page. Kamu bisa memecahnya jadi beberapa halaman (profil, layanan, umkm, berita) kalau sudah ada admin yang rutin update.</p>
+        </div>
+        <div class="box" style="background:transparent">
+          <h3 style="margin:0 0 8px">Dikelola oleh</h3>
+          <p style="margin:0">Pemerintah Desa Selorejo • didukung kegiatan pengabdian masyarakat HMP KPI.</p>
+        </div>
+      </div>
+      <p style="margin:14px 0 0">© <span id="year"></span> Desa Selorejo. Template contoh.</p>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="Dialog">
+    <div class="panel" role="document">
+      <div class="panel-head">
+        <b id="modalTitle">Dialog</b>
+        <button class="btn" type="button" onclick="closeModal()">Tutup</button>
+      </div>
+      <div class="panel-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Data contoh ----------
+    const UMKM = [
+      {
+        nama: "Kebun Jeruk Pak Seno",
+        kategori: "Hasil Tani",
+        deskripsi: "Jeruk segar musiman. Bisa petik di kebun (by appointment).",
+        alamat: "Dusun …, Selorejo",
+        wa: "62812xxxxxxx",
+        kirim: "ya",
+        harga: "Mulai Rp 12.000/kg"
+      },
+      {
+        nama: "Sari Jeruk Selorejo",
+        kategori: "Olahan",
+        deskripsi: "Minuman sari jeruk botol, tanpa pengawet (pre-order).",
+        alamat: "RT …/RW …, Selorejo",
+        wa: "62813xxxxxxx",
+        kirim: "ya",
+        harga: "Rp 8.000/botol"
+      },
+      {
+        nama: "Warung Nasi Bu Rini",
+        kategori: "Kuliner",
+        deskripsi: "Masakan rumahan. Cocok untuk rapat, pengajian, dan acara warga.",
+        alamat: "Dekat balai desa (isi patokan)",
+        wa: "62852xxxxxxx",
+        kirim: "tidak",
+        harga: "Paket mulai Rp 10.000"
+      },
+      {
+        nama: "Bengkel Mas Dika",
+        kategori: "Jasa",
+        deskripsi: "Servis ringan, tambal ban, dan cek rutin motor.",
+        alamat: "Jalan …, Selorejo",
+        wa: "62857xxxxxxx",
+        kirim: "tidak",
+        harga: "Tergantung layanan"
+      },
+      {
+        nama: "Keripik & Manisan Jeruk",
+        kategori: "Olahan",
+        deskripsi: "Camilan khas. Cocok untuk oleh-oleh.",
+        alamat: "Dusun …, Selorejo",
+        wa: "62821xxxxxxx",
+        kirim: "ya",
+        harga: "Mulai Rp 15.000"
+      },
+      {
+        nama: "Katering Selorejo Berseri",
+        kategori: "Kuliner",
+        deskripsi: "Nasi box acara warga, kampus, dan tasyakuran.",
+        alamat: "Selorejo",
+        wa: "62822xxxxxxx",
+        kirim: "ya",
+        harga: "Mulai Rp 12.500/box"
+      }
+    ];
+
+    const NEWS = [
+      {
+        judul: "Pelatihan Branding UMKM: foto produk & katalog digital",
+        tgl: "12 Des 2025",
+        ringkas: "Pelatihan singkat untuk pelaku UMKM: foto sederhana, deskripsi, dan cara memasarkan via WhatsApp & marketplace."
+      },
+      {
+        judul: "Pengumuman kerja bakti lingkungan",
+        tgl: "20 Des 2025",
+        ringkas: "Kerja bakti serentak, fokus saluran air dan kebersihan area fasilitas umum."
+      },
+      {
+        judul: "Jadwal posyandu bulan ini",
+        tgl: "05 Jan 2026",
+        ringkas: "Informasi jadwal dan lokasi posyandu. Bawa buku KIA dan identitas."
+      }
+    ];
+
+    const AGENDA = [
+      {judul:"Pengajian rutin warga", tgl:"Malam Jumat", lokasi:"Masjid / Musholla (isi)"},
+      {judul:"Posyandu", tgl:"Minggu 1 tiap bulan", lokasi:"Balai desa"},
+      {judul:"Pelatihan digital dasar", tgl:"Jan 2026", lokasi:"Balai desa"}
+    ];
+
+    // ---------- Render UMKM ----------
+    const umkmList = document.getElementById('umkmList');
+    const umkmEmpty = document.getElementById('umkmEmpty');
+    const q = document.getElementById('q');
+    const cat = document.getElementById('cat');
+    const ship = document.getElementById('ship');
+
+    function renderUMKM(){
+      const query = (q.value || '').toLowerCase().trim();
+      const c = cat.value;
+      const s = ship.value;
+
+      const filtered = UMKM.filter(u => {
+        const hay = `${u.nama} ${u.kategori} ${u.deskripsi} ${u.alamat}`.toLowerCase();
+        const okQ = !query || hay.includes(query);
+        const okC = !c || u.kategori === c;
+        const okS = !s || u.kirim === s;
+        return okQ && okC && okS;
+      });
+
+      umkmList.innerHTML = filtered.map(u => `
+        <article class="umkm-card" aria-label="UMKM ${escapeHtml(u.nama)}">
+          <div class="umkm-top">
+            <div>
+              <h3>${escapeHtml(u.nama)}</h3>
+              <p>${escapeHtml(u.deskripsi)}</p>
+            </div>
+            <span class="tag">${escapeHtml(u.kategori)}</span>
+          </div>
+          <div class="meta">
+            <span>📍 ${escapeHtml(u.alamat)}</span>
+            <span>💸 ${escapeHtml(u.harga)}</span>
+            <span>🚚 ${u.kirim === 'ya' ? 'Bisa kirim luar kota' : 'Hanya lokal'}</span>
+          </div>
+          <p style="margin:12px 0 0">
+            <a class="btn" href="https://wa.me/${u.wa}" target="_blank" rel="noopener">Hubungi WhatsApp</a>
+          </p>
+        </article>
+      `).join('');
+
+      umkmEmpty.style.display = filtered.length ? 'none' : 'block';
+    }
+
+    q.addEventListener('input', renderUMKM);
+    cat.addEventListener('change', renderUMKM);
+    ship.addEventListener('change', renderUMKM);
+
+    // ---------- Render news & agenda ----------
+    const newsList = document.getElementById('newsList');
+    const agendaList = document.getElementById('agendaList');
+
+    function renderNews(){
+      newsList.innerHTML = NEWS.map((n, idx) => `
+        <div class="item">
+          <div>
+            <b>${escapeHtml(n.judul)}</b>
+            <small>${escapeHtml(n.tgl)} • ${escapeHtml(n.ringkas)}</small>
+          </div>
+          <button class="btn" type="button" onclick="openNews(${idx})">Baca</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAgenda(){
+      agendaList.innerHTML = AGENDA.map((a) => `
+        <div class="item">
+          <div>
+            <b>${escapeHtml(a.judul)}</b>
+            <small>${escapeHtml(a.tgl)} • ${escapeHtml(a.lokasi)}</small>
+          </div>
+          <span class="tag">Agenda</span>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Modal ----------
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(kind){
+      const content = {
+        surat: {
+          title: "Form Ajukan Surat (contoh)",
+          body: `
+            <div class="box">
+              <h3>Jenis surat</h3>
+              <p>
+                <label><input type="radio" name="jenis" checked> Surat Domisili</label><br>
+                <label><input type="radio" name="jenis"> Surat Pengantar</label><br>
+                <label><input type="radio" name="jenis"> SKTM</label>
+              </p>
+            </div>
+            <div class="grid-2" style="margin-top:10px">
+              <div class="box"><h3>Nama lengkap</h3><p><input style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Nama sesuai KTP"></p></div>
+              <div class="box"><h3>NIK</h3><p><input style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="16 digit"></p></div>
+            </div>
+            <div class="box" style="margin-top:10px">
+              <h3>Unggah berkas</h3>
+              <p><input type="file" multiple></p>
+              <p style="color:var(--muted); margin:0">KTP/KK sesuai kebutuhan surat. (Ini hanya contoh tampilan.)</p>
+            </div>
+            <p style="margin-top:12px"><button class="btn gold" type="button" onclick="alert('Contoh: data terkirim (demo).')">Kirim</button></p>
+          `
+        },
+        aduan: {
+          title: "Aduan & Aspirasi (contoh)",
+          body: `
+            <div class="box">
+              <h3>Judul aduan</h3>
+              <p><input style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Misal: Lampu jalan mati"></p>
+            </div>
+            <div class="box" style="margin-top:10px">
+              <h3>Detail</h3>
+              <p><textarea style="width:100%; height:120px; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Tuliskan lokasi, kronologi, dan harapan."></textarea></p>
+            </div>
+            <div class="box" style="margin-top:10px">
+              <h3>Bukti foto (opsional)</h3>
+              <p><input type="file" accept="image/*"></p>
+            </div>
+            <p style="margin-top:12px"><button class="btn" type="button" onclick="alert('Contoh: aduan terkirim (demo).')">Kirim Aduan</button></p>
+          `
+        },
+        bantuan: {
+          title: "Info Bantuan (contoh)",
+          body: `
+            <div class="box">
+              <h3>Yang biasanya dicantumkan</h3>
+              <p>
+                • Nama program & periode<br>
+                • Syarat administrasi (KTP/KK, dll)<br>
+                • Jadwal pendataan & verifikasi<br>
+                • Kontak narahubung resmi desa
+              </p>
+            </div>
+            <div class="box" style="margin-top:10px">
+              <h3>Unduhan</h3>
+              <p><a class="btn" href="#" onclick="alert('Contoh: file diunduh (demo).')">Unduh Form</a></p>
+            </div>
+          `
+        },
+        kolab: {
+          title: "Ajukan Kolaborasi (contoh)",
+          body: `
+            <div class="box">
+              <h3>Tujuan kolaborasi</h3>
+              <p><input style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Pelatihan UMKM, branding, digitalisasi layanan, dll"></p>
+            </div>
+            <div class="grid-2" style="margin-top:10px">
+              <div class="box"><h3>Instansi</h3><p><input style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Kampus/Komunitas/CSR"></p></div>
+              <div class="box"><h3>Narahubung</h3><p><input style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Nama + nomor WA"></p></div>
+            </div>
+            <p style="margin-top:12px"><button class="btn gold" type="button" onclick="alert('Contoh: pengajuan terkirim (demo).')">Kirim</button></p>
+          `
+        },
+        tulis: {
+          title: "Tambah Berita (contoh)",
+          body: `
+            <div class="box">
+              <h3>Judul</h3>
+              <p><input id="newTitle" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Judul berita"></p>
+            </div>
+            <div class="box" style="margin-top:10px">
+              <h3>Ringkasan</h3>
+              <p><textarea id="newSummary" style="width:100%; height:120px; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="2–3 kalimat saja"></textarea></p>
+            </div>
+            <p style="margin-top:12px">
+              <button class="btn gold" type="button" onclick="addNews()">Simpan</button>
+            </p>
+            <p style="color:var(--muted); margin:0">(Demo lokal: hanya tersimpan di browser.)</p>
+          `
+        },
+        daftar: {
+          title: "Daftar Kegiatan (contoh)",
+          body: `
+            <div class="box">
+              <h3>Nama kegiatan</h3>
+              <p><input id="agTitle" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Misal: Pelatihan foto produk"></p>
+            </div>
+            <div class="grid-2" style="margin-top:10px">
+              <div class="box"><h3>Waktu</h3><p><input id="agTime" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Tanggal / hari"></p></div>
+              <div class="box"><h3>Lokasi</h3><p><input id="agLoc" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(28,42,36,.9); background:rgba(255,255,255,.02); color:var(--text)" placeholder="Balai desa / dusun"></p></div>
+            </div>
+            <p style="margin-top:12px">
+              <button class="btn" type="button" onclick="addAgenda()">Simpan</button>
+            </p>
+            <p style="color:var(--muted); margin:0">(Demo lokal: hanya tersimpan di browser.)</p>
+          `
+        }
+      };
+
+      modalTitle.textContent = content[kind].title;
+      modalBody.innerHTML = content[kind].body;
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) closeModal();
+    });
+
+    function openNews(idx){
+      const n = NEWS[idx];
+      modalTitle.textContent = n.judul;
+      modalBody.innerHTML = `
+        <div class="box">
+          <p style="margin:0"><span class="tag">🗞️ Berita</span> <span style="color:var(--muted)">• ${escapeHtml(n.tgl)}</span></p>
+          <p style="margin-top:10px">${escapeHtml(n.ringkas)}</p>
+          <p style="color:var(--muted); margin:0">Tambahkan isi lengkap + foto dokumentasi jika sudah siap.</p>
+        </div>
+      `;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    // ---------- Demo local add ----------
+    function addNews(){
+      const title = document.getElementById('newTitle')?.value?.trim();
+      const summary = document.getElementById('newSummary')?.value?.trim();
+      if(!title || !summary) return alert('Judul dan ringkasan wajib diisi.');
+      NEWS.unshift({judul:title, tgl:new Date().toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'}), ringkas:summary});
+      renderNews();
+      closeModal();
+    }
+
+    function addAgenda(){
+      const t = document.getElementById('agTitle')?.value?.trim();
+      const time = document.getElementById('agTime')?.value?.trim();
+      const loc = document.getElementById('agLoc')?.value?.trim();
+      if(!t || !time || !loc) return alert('Nama, waktu, dan lokasi wajib diisi.');
+      AGENDA.unshift({judul:t, tgl:time, lokasi:loc});
+      renderAgenda();
+      closeModal();
+    }
+
+    // ---------- Small helpers ----------
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'","&#039;");
+    }
+
+    // Quick buttons
+    document.getElementById('btnAduan').addEventListener('click', () => openModal('aduan'));
+    document.getElementById('btnUnduh').addEventListener('click', () => alert('Contoh: halaman unduhan (demo).'));
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderUMKM();
+    renderNews();
+    renderAgenda();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if(!id || id === '#') return;
+        const el = document.querySelector(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
